@@ -1,0 +1,9 @@
+keys:
+  - &makefu age1vh6qdlxzfsy8gquvzwsfz40ezkx9m5m9q8sj4225nh3mr9lrjvrqt079mp
+  - &savarcast_host age1x98njnqerw9nw9pzud4h6tjqqtxdmw0ugqry8uehnflk24d023tqrsuf0f
+creation_rules:
+  - path_regex: secrets/savarcast.yaml$
+    key_groups:
+    - age:
+      - *savarcast_host
+      - *makefu
