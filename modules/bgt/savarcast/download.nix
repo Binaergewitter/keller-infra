@@ -2,11 +2,37 @@
   config,
   lib,
   pkgs,
-  genid,
   ...
 }:
 
 let
+  # Stable uid/gid generator (stockholm's algorithm, bit-identical: the
+  # result is baked into on-disk ownership). genid s folds the last eight
+  # hex digits of sha1(s): fold16 ([ (16*n0 + n1 + 1) mod 256 ] ++ [ n2 .. n7 ]).
+  # The +2^24 bias keeps ids above nixpkgs' statically assigned ones
+  # (misc/ids.nix) and above nobody/nogroup.
+  hexvals = lib.listToAttrs (
+    lib.imap0 (i: c: {
+      name = c;
+      value = i;
+    }) (lib.stringToCharacters "0123456789abcdef")
+  );
+
+  nibbles =
+    s:
+    map (c: hexvals.${c}) (
+      lib.stringToCharacters (builtins.substring 32 8 (builtins.hashString "sha1" s))
+    );
+
+  genid =
+    s:
+    let
+      x = nibbles s;
+      # the two leading nibbles are folded into one byte, hence the bias
+      head = lib.mod (16 * builtins.elemAt x 0 + builtins.elemAt x 1 + 1) 256;
+    in
+    lib.foldl' (acc: i: acc * 16 + i) 0 ([ head ] ++ lib.drop 2 x);
+
   ident = (builtins.readFile ../auphonic.pub);
   nginxlogs = "/var/log/nginx";
   bgtaccess = "${nginxlogs}/binaergewitter.access.log";

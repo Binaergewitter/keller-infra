@@ -45,7 +45,6 @@
             inherit inputs;
             self = inputs.self;
             nixpkgs = inputs.nixpkgs;
-            genid = import ./lib/genid.nix { inherit lib; };
           };
           modules = [
             inputs.disko.nixosModules.disko
