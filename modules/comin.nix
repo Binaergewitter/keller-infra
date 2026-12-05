@@ -19,3 +19,5 @@
     ];
   };
 }
+
+# e2e: trigger comin self-deploy (safe no-op comment)
