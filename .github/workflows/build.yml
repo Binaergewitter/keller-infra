@@ -1,0 +1,23 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  savarcast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: cachix/install-nix-action@v32.1.0
+
+      # Eval needs no secrets: sops decrypts only at activation.
+      # 786/943 closure paths substitute from cache.nixos.org; the rest
+      # (~157) build on the runner. Cold job measured ~8.5 min.
+      - name: Build savarcast system
+        run: |
+          nix build -L --no-link \
+            '.#nixosConfigurations.savarcast.config.system.build.toplevel'
