@@ -49,8 +49,6 @@
             inputs.sops-nix.nixosModules.sops
             inputs.home-manager.nixosModules.default
             ./modules/nixpkgs-config.nix
-            ./nixos-modules/krebs.nix
-            ./nixos-modules/state.nix
           ]
           ++ [
             ./machines/${host}/configuration.nix

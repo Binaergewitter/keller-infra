@@ -6,6 +6,7 @@
 }:
 
 let
+  makefu_key = builtins.readFile ../../makefu.pub;
   # Stable uid/gid generator (stockholm's algorithm, bit-identical: the
   # result is baked into on-disk ownership). genid s folds the last eight
   # hex digits of sha1(s): fold16 ([ (16*n0 + n1 + 1) mod 256 ] ++ [ n2 .. n7 ]).
@@ -41,11 +42,6 @@ let
   # TODO: only when the data is stored somewhere else
 in
 {
-  #
-  state = [
-    bgtaccess
-    bgterror
-  ];
   sops.secrets."bgtmetrics.htaccess".owner = "nginx";
   sops.secrets."maxmind-geoip" = { };
   services.openssh = {
@@ -71,7 +67,7 @@ in
     extraGroups = [ "download" ];
     useDefaultShell = true;
     isSystemUser = true;
-    openssh.authorizedKeys.keys = [ ident ] ++ config.krebs.users.makefu.pubkeys;
+    openssh.authorizedKeys.keys = [ ident ] ++ [ makefu_key ];
   };
 
   # services.logrotate is configured by nginx, increase log rotation to 1 year

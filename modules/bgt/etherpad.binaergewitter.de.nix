@@ -52,7 +52,6 @@ in
     mode = "0440";
     restartUnits = [ "podman-etherpad-lite.service" ];
   };
-  state = [ "/var/lib/containers/storage/volumes/etherpad_data/_data/rusty.db" ];
   virtualisation.oci-containers.containers."etherpad-lite" = {
     #image = "makefoo/bgt-etherpad:2021-04-16.3"; # --build-arg ETHERPAD_PLUGINS="ep_markdown"
     #image = "etherpad/etherpad:1.9.4";

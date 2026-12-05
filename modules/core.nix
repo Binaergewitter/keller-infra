@@ -1,13 +1,15 @@
 {
   pkgs,
-  lib,
-  config,
   ...
 }:
+let
+  # makefu's ssh key; also installed for auphonic (see bgt/savarcast/download.nix)
+  makefu_key = builtins.readFile ./makefu.pub;
+in
 {
   # users are super important
   users.users = {
-    root.openssh.authorizedKeys.keys = config.krebs.users.makefu.pubkeys;
+    root.openssh.authorizedKeys.keys = [ makefu_key ];
     makefu = {
       uid = 9001;
       group = "users";
@@ -16,7 +18,7 @@
       isNormalUser = true;
       useDefaultShell = true;
       extraGroups = [ "wheel" ];
-      openssh.authorizedKeys.keys = config.krebs.users.makefu.pubkeys;
+      openssh.authorizedKeys.keys = [ makefu_key ];
     };
   };
   # nix.settings.trusted-users = [ "makefu" ];
