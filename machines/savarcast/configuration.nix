@@ -46,6 +46,9 @@
     ../../modules/bgt/etherpad.binaergewitter.de.nix
     ../../modules/bgt/plan.binaergewitter.de.nix
 
+    # GitOps self-update from this repo's main branch
+    ../../modules/comin.nix
+
     # TODO: migration required
     # ../../modules/bgt/backup.nix
     # TODO: isso + isso backup

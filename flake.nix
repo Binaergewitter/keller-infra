@@ -27,6 +27,12 @@
       url = "github:makefu/isso/44409f7b3e52f3e8f5564a6e9114cd6d51e61a1d";
       flake = false;
     };
+    # GitOps self-update: savarcast polls this repo and switches on new
+    # main commits (see modules/comin.nix)
+    comin = {
+      url = "github:nlewo/comin/main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs =
     { self, nixpkgs, ... }@inputs:
@@ -46,6 +52,7 @@
           };
           modules = [
             inputs.disko.nixosModules.disko
+            inputs.comin.nixosModules.comin
             inputs.sops-nix.nixosModules.sops
             inputs.home-manager.nixosModules.default
             ./modules/nixpkgs-config.nix
