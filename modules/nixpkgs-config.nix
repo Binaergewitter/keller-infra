@@ -1,7 +1,6 @@
 {
   lib,
   pkgs,
-  self,
   inputs,
   config,
   ...
@@ -31,11 +30,7 @@
       "pnpm-9.15.9"
     ];
     overlays = [
-      self.overlays.default
-      inputs.nix-writers.overlays.default
-      (import (inputs.nix-writers + "/pkgs"))
       (this: super: {
-        inherit (this.writers) writeDash writeDashBin;
         datefinder = inputs.datefinder.packages.${pkgs.stdenv.hostPlatform.system}.default;
       })
     ];
