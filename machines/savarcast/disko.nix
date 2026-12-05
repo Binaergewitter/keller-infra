@@ -9,6 +9,10 @@
   boot.loader.grub = {
     efiSupport = true;
     efiInstallAsRemovable = true;
+    # devices come from disko: the EF02 (bios_grub) partition is on `main`,
+    # so grub-install targets /dev/sdb only. /dev/sdc is data-only and
+    # /dev/sda is the external swap disk — both lack bios_grub, installing
+    # there fails ("unable to identify a filesystem in hostdisk//dev/sda").
   };
   swapDevices = [
     { device = "/dev/disk/by-uuid/5459dd33-a420-472f-b873-8a02d315b9ca"; }
@@ -16,7 +20,7 @@
   disko.devices = {
     disk = {
       main = {
-        device = "/dev/sda";
+        device = "/dev/sdb";
         type = "disk";
         content = {
           type = "gpt";
@@ -47,7 +51,7 @@
         };
       };
       storage = {
-        device = "/dev/sdb";
+        device = "/dev/sdc";
         type = "disk";
         content = {
           type = "gpt";
