@@ -101,17 +101,17 @@
     "isso": {
       "flake": false,
       "locked": {
-        "lastModified": 1795991439,
-        "narHash": "sha256-DxO2x2Np0slAzUbV78ytLE5gIYoLwCdixPBBEb92t/Y=",
+        "lastModified": 1796592269,
+        "narHash": "sha256-AmwvLRtEmBgTgGatEcAr7sMvJnQTalk1usQGxClqRDU=",
         "owner": "makefu",
         "repo": "isso",
-        "rev": "44409f7b3e52f3e8f5564a6e9114cd6d51e61a1d",
+        "rev": "edec36c77ef9a880d38977e1084f70ea540fea22",
         "type": "github"
       },
       "original": {
         "owner": "makefu",
         "repo": "isso",
-        "rev": "44409f7b3e52f3e8f5564a6e9114cd6d51e61a1d",
+        "rev": "edec36c77ef9a880d38977e1084f70ea540fea22",
         "type": "github"
       }
     },

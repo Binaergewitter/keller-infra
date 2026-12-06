@@ -8,8 +8,10 @@
 let
   configFile = config.sops.secrets."bgt-isso.conf".path;
   # makefu/isso fork instead of nixpkgs' fetchgit'd 0.14.0 tarball: adds the
-  # [guard] honeypot-field bot check. The trap input is rendered by the
-  # packaged JS client, so src (and its npm lockfile) must come from the fork.
+  # [guard] honeypot-field bot check and logs each honeypot rejection at INFO,
+  # so blocked bots are visible via: journalctl -u isso -g 'blocked honeypot'.
+  # The trap input is rendered by the packaged JS client, so src (and its npm
+  # lockfile) must come from the fork.
   issoSrc = inputs.isso;
   pkg = pkgs.isso.overrideAttrs (
     final: prev: {

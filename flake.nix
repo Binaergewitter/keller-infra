@@ -15,9 +15,10 @@
     };
     datefinder.url = "github:Binaergewitter/datefinder/c718d11e391df81e635da7040ab4993b903284a5";
     datefinder.inputs.nixpkgs.follows = "nixpkgs";
-    # isso fork with [guard] honeypot-field patch; used by modules/bgt/savarcast/comments.nix
+    # isso fork with [guard] honeypot-field patch + honeypot-rejection logging;
+    # used by modules/bgt/savarcast/comments.nix
     isso = {
-      url = "github:makefu/isso/44409f7b3e52f3e8f5564a6e9114cd6d51e61a1d";
+      url = "github:makefu/isso/edec36c77ef9a880d38977e1084f70ea540fea22";
       flake = false;
     };
     # GitOps self-update: savarcast polls this repo and switches on new
