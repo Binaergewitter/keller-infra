@@ -13,18 +13,12 @@
       url = "github:Mic92/sops-nix/5efb5a6f4f5ab192817d28557dd4d650fa14d866";
       inputs.nixpkgs.url = "https://releases.nixos.org/nixpkgs/nixpkgs-26.11pre1084597.73e728ddb6b7/nixexprs.tar.xz";
     };
-    # home-manager input is registered but inert: every home-manager.users.makefu
-    # definition is disabled for now (see machines/savarcast/configuration.nix).
-    # Pinned to node home-manager_2 (c58ead12) from nixos-config's lock.
-    home-manager = {
-      url = "github:nix-community/home-manager/c58ead12efcac436afffa93a22099a5595eb4157";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     datefinder.url = "github:Binaergewitter/datefinder/c718d11e391df81e635da7040ab4993b903284a5";
     datefinder.inputs.nixpkgs.follows = "nixpkgs";
-    # isso fork with [guard] honeypot-field patch; used by modules/bgt/savarcast/comments.nix
+    # isso fork with [guard] honeypot-field patch + honeypot-rejection logging;
+    # used by modules/bgt/savarcast/comments.nix
     isso = {
-      url = "github:makefu/isso/44409f7b3e52f3e8f5564a6e9114cd6d51e61a1d";
+      url = "github:makefu/isso/edec36c77ef9a880d38977e1084f70ea540fea22";
       flake = false;
     };
     # GitOps self-update: savarcast polls this repo and switches on new
@@ -54,7 +48,6 @@
             inputs.disko.nixosModules.disko
             inputs.comin.nixosModules.comin
             inputs.sops-nix.nixosModules.sops
-            inputs.home-manager.nixosModules.default
             ./modules/nixpkgs-config.nix
           ]
           ++ [

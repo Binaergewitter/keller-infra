@@ -39,6 +39,8 @@
       CURL_CA_BUNDLE = ca-bundle;
       GIT_SSL_CAINFO = ca-bundle;
       SSL_CERT_FILE = ca-bundle;
+      # former home-manager module: make system gtk data discoverable
+      GTK_DATA_PREFIX = "/run/current-system/sw";
     };
 
   programs.bash = {
