@@ -31,17 +31,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1789938386,
-        "narHash": "sha256-gvUECw/49cV86fuQhcDABLU/jRl8nx5jrw5y0US98yM=",
+        "lastModified": 1796589193,
+        "narHash": "sha256-hvwEGvEBErvGSp2zd9u9mdasnLC+swwU+zmcYn+KhoA=",
         "owner": "Binaergewitter",
         "repo": "datefinder",
-        "rev": "c718d11e391df81e635da7040ab4993b903284a5",
+        "rev": "65177a5b4dda82651d8b61db64697a9fe0c50539",
         "type": "github"
       },
       "original": {
         "owner": "Binaergewitter",
         "repo": "datefinder",
-        "rev": "c718d11e391df81e635da7040ab4993b903284a5",
         "type": "github"
       }
     },
@@ -145,15 +144,18 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1795234589,
-        "narHash": "sha256-pAEASBc6wof0S58XcSEdZoQ2iFQDkCnZwH+wFLrkd1Q=",
-        "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
-        "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1125864.2786a2a72088/nixexprs.tar.xz"
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "type": "github"
       },
       "original": {
-        "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1125864.2786a2a72088/nixexprs.tar.xz"
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
       }
     },
     "nixpkgs_4": {

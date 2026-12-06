@@ -1,8 +1,6 @@
 {
   inputs = {
-    # nixpkgs the old savarcast toplevel was actually built with
-    # (nixos-config flake.lock node nixpkgs_7 = channels.nixos.org/nixos-unstable)
-    nixpkgs.url = "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1125864.2786a2a72088/nixexprs.tar.xz";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     # clan-core's nixpkgs in nixos-config's lock — disko/sops-nix/datefinder
     # resolved their helper binaries from this rev there, pin it explicitly.
     disko = {
@@ -13,7 +11,7 @@
       url = "github:Mic92/sops-nix/5efb5a6f4f5ab192817d28557dd4d650fa14d866";
       inputs.nixpkgs.url = "https://releases.nixos.org/nixpkgs/nixpkgs-26.11pre1084597.73e728ddb6b7/nixexprs.tar.xz";
     };
-    datefinder.url = "github:Binaergewitter/datefinder/c718d11e391df81e635da7040ab4993b903284a5";
+    datefinder.url = "github:Binaergewitter/datefinder";
     datefinder.inputs.nixpkgs.follows = "nixpkgs";
     # isso fork with [guard] honeypot-field patch + honeypot-rejection logging;
     # used by modules/bgt/savarcast/comments.nix
