@@ -48,6 +48,8 @@ in
 
   nix.extraOptions = ''
     auto-optimise-store = true
+    keep-outputs = true
+    keep-derivations = true
   '';
 
   #security.wrappers.sendmail = {
@@ -63,6 +65,12 @@ in
     defaults.email = "letsencrypt@syntax-fehler.de";
     acceptTerms = true;
   };
+
+  # udev rules from the former home-manager cli module (yubikey/fido2)
+  services.udev.packages = with pkgs; [
+    libu2f-host
+    yubikey-personalization
+  ];
 
   boot.kernel.sysctl."kernel.dmesg_restrict" = 0;
 }
