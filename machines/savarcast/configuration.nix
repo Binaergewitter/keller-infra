@@ -18,10 +18,6 @@
     ../../modules/bgt/telegraf.nix
     # ../../modules/nix-community/supervision.nix
 
-    # users
-    ../../modules/home-manager
-    ../../modules/home-manager/cli.nix
-
     # Security
     # ../../modules/sshd-totp.nix
     ../../modules/bgt/login.nix

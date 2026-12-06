@@ -98,27 +98,6 @@
         "type": "github"
       }
     },
-    "home-manager": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1781009359,
-        "narHash": "sha256-w/mZkRscTatf8NWyUstli8ROzM/eopxZzi0WRjoeYkU=",
-        "owner": "nix-community",
-        "repo": "home-manager",
-        "rev": "c58ead12efcac436afffa93a22099a5595eb4157",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "home-manager",
-        "rev": "c58ead12efcac436afffa93a22099a5595eb4157",
-        "type": "github"
-      }
-    },
     "isso": {
       "flake": false,
       "locked": {
@@ -194,7 +173,6 @@
         "comin": "comin",
         "datefinder": "datefinder",
         "disko": "disko",
-        "home-manager": "home-manager",
         "isso": "isso",
         "nixpkgs": "nixpkgs_3",
         "sops-nix": "sops-nix"
