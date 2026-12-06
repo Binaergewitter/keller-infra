@@ -20,7 +20,7 @@
       url = "github:nix-community/home-manager/c58ead12efcac436afffa93a22099a5595eb4157";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    datefinder.url = "github:Binaergewitter/datefinder/c718d11e391df81e635da7040ab4993b903284a5";
+    datefinder.url = "github:mimir1101/datefinder/7b8603309e038dabd1907d9bc65bba810c326b41";
     datefinder.inputs.nixpkgs.follows = "nixpkgs";
     # isso fork with [guard] honeypot-field patch; used by modules/bgt/savarcast/comments.nix
     isso = {
