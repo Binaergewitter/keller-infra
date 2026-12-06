@@ -2,7 +2,7 @@
   inputs = {
     # nixpkgs the old savarcast toplevel was actually built with
     # (nixos-config flake.lock node nixpkgs_7 = channels.nixos.org/nixos-unstable)
-    nixpkgs.url = "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1125864.2786a2a72088/nixexprs.tar.xz";
+    nixpkgs.url = "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1133805.c555305170f8/nixexprs.tar.xz";
     # clan-core's nixpkgs in nixos-config's lock — disko/sops-nix/datefinder
     # resolved their helper binaries from this rev there, pin it explicitly.
     disko = {
